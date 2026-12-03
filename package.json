@@ -1,0 +1,32 @@
+{
+  "name": "fieldmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Geofenced attendance and workforce efficiency platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,blue \"npm run dev -w @fieldmark/api\" \"npm run dev -w @fieldmark/web\"",
+    "dev:api": "npm run dev -w @fieldmark/api",
+    "dev:web": "npm run dev -w @fieldmark/web",
+    "dev:mobile": "npm run start -w @fieldmark/mobile",
+    "build": "npm run build -w @fieldmark/shared && npm run build -w @fieldmark/api && npm run build -w @fieldmark/web",
+    "build:vercel": "npm run build -w @fieldmark/shared && npm run build -w @fieldmark/api && npm run build:vercel -w @fieldmark/web",
+    "typecheck": "npm run typecheck --workspaces --if-present && npm run typecheck:server",
+    "typecheck:server": "tsc -p tsconfig.json",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  }
+}

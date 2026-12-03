@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "Fieldmark",
+    "slug": "fieldmark-employee",
+    "owner": "lawmanger",
+    "version": "1.0.4",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#F4F7F5",
+    "orientation": "portrait",
+    "scheme": "fieldmark",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/3d8eeb83-1f88-4d46-a49b-84e5eba95a77",
+      "checkAutomatically": "NEVER"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fieldmark.employee",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.fieldmark.employee",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F4F7F5"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-dev-client",
+        {
+          "launchMode": "most-recent"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Fieldmark uses your location to confirm when you reach an assigned workplace.",
+          "locationAlwaysAndWhenInUsePermission": "Fieldmark uses background location to record workplace arrivals and departures, even when the app is closed.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#006D4C",
+          "icon": "./assets/notification-icon.png",
+          "defaultChannel": "attendance"
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      "expo-updates"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3d8eeb83-1f88-4d46-a49b-84e5eba95a77"
+      }
+    }
+  }
+}

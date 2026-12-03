@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "trailingSlash": false,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:vercel",
+  "functions": {
+    "server.ts": {
+      "includeFiles": "apps/api/src/migrations/**",
+      "maxDuration": 60,
+      "regions": ["sin1"]
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/overview", "destination": "/index.html" },
+    { "source": "/attendance", "destination": "/index.html" },
+    { "source": "/corrections", "destination": "/index.html" },
+    { "source": "/leaves", "destination": "/index.html" },
+    { "source": "/locations", "destination": "/index.html" },
+    { "source": "/people", "destination": "/index.html" },
+    { "source": "/reports", "destination": "/index.html" },
+    { "source": "/settings", "destination": "/index.html" },
+    { "source": "/audit", "destination": "/index.html" }
+  ]
+}
